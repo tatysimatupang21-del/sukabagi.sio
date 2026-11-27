@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronika Nusantara & Dunia — Kuis Sejarah Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Klasik) & Inter (Modern Legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E7',
+                            200: '#EDE2CD',
+                            300: '#DFCCA8',
+                            800: '#4A3B2C',
+                            900: '#2C2219',
+                        },
+                        gold: {
+                            500: '#C59B27',
+                            600: '#A67F18',
+                            700: '#856410',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-parchment-100 text-parchment-900 min-h-screen flex flex-col justify-between antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Dekorasi Garis Atas Klasik -->
+    <div class="w-full h-2 bg-gradient-to-r from-parchment-800 via-gold-500 to-parchment-800"></div>
+
+    <!-- Header Ringkas -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-6 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-parchment-800 text-gold-500 flex items-center justify-center shadow-sm border border-gold-500/30">
+                <!-- Ikon Kompas/Sejarah SVG -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+            </div>
+            <div>
+                <span class="font-serif font-bold text-lg tracking-wide text-parchment-900 block leading-none">KRONIKA</span>
+                <span class="text-[11px] uppercase tracking-widest text-parchment-800/70 font-semibold">Nusantara & Dunia</span>
+            </div>
+        </div>
+        <div id="header-score-badge" class="hidden bg-parchment-50 border border-parchment-300 px-3.5 py-1.5 rounded-full text-xs font-semibold text-parchment-800 shadow-sm">
+            Skor: <span id="live-score" class="text-gold-600 font-bold">0</span>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6">
+        <div class="w-full max-w-3xl">
+
+            <!-- 1. LAYAR PEMBUKA (START SCREEN) -->
+            <section id="start-screen" class="bg-parchment-50 rounded-2xl shadow-xl border border-parchment-200 p-6 sm:p-10 md:p-12 text-center relative overflow-hidden transition-all duration-300">
+                <!-- Ornamen Sudut -->
+                <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-gold-500/40 rounded-tl-2xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-gold-500/40 rounded-br-2xl pointer-events-none"></div>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-parchment-100 border border-parchment-300 text-parchment-800 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span>🏛️ Edisi Wawasan Sejarah</span>
+                </div>
+
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold text-parchment-900 leading-tight mb-4">
+                    Jejak Peradaban <br class="hidden sm:inline"> <span class="text-gold-600 italic">Nusantara & Dunia</span>
+                </h1>
+
+                <p class="text-parchment-800/85 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-8">
+                    Uji ketajaman ingatanmu melalui 10 pertanyaan pilihan seputar peristiwa bersejarah, tokoh besar, dan peradaban yang mengubah wajah dunia.
+                </p>
+
+                <!-- Info Kartu Kecil -->
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-9">
+                    <div class="bg-parchment-100/80 border border-parchment-200 rounded-xl p-3">
+                        <div class="font-serif font-bold text-xl text-parchment-900">10</div>
+                        <div class="text-xs text-parchment-800/75 font-medium">Pertanyaan</div>
+                    </div>
+                    <div class="bg-parchment-100/80 border border-parchment-200 rounded-xl p-3">
+                        <div class="font-serif font-bold text-xl text-parchment-900">4</div>
+                        <div class="text-xs text-parchment-800/75 font-medium">Pilihan Ganda</div>
+                    </div>
+                    <div class="bg-parchment-100/80 border border-parchment-200 rounded-xl p-3">
+                        <div class="font-serif font-bold text-xl text-gold-600">Fakta</div>
+                        <div class="text-xs text-parchment-800/75 font-medium">Edukasi Instan</div>
+                    </div>
+                </div>
+
+                <button id="start-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-parchment-900 hover:bg-parchment-800 active:scale-[0.99] text-parchment-50 font-semibold text-base sm:text-lg px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 border border-gold-500/30 cursor-pointer">
+                    <span>Mulai Kuis Sekarang</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- 2. LAYAR KUIS (QUIZ SCREEN) -->
+            <section id="quiz-screen" class="hidden bg-parchment-50 rounded-2xl shadow-xl border border-parchment-200 p-5 sm:p-8 md:p-10 transition-all duration-300">
+                
+                <!-- Baris Progres & Kategori -->
+                <div class="mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span id="question-progress-text" class="text-sm font-bold text-parchment-900 tracking-wide">
+                            Soal 1 dari 10
+                        </span>
+                        <span id="question-category" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-parchment-200/70 text-parchment-800">
+                            Sejarah Indonesia
+                        </span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2.5 bg-parchment-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-parchment-800 to-gold-500 rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+                    </div>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <div class="mb-7">
+                    <h2 id="question-text" class="font-serif text-xl sm:text-2xl md:text-[26px] font-bold text-parchment-900 leading-snug">
+                        Memuat pertanyaan...
+                    </h2>
+                </div>
+
+                <!-- Daftar Pilihan Jawaban (A, B, C, D) -->
+                <div id="options-container" class="space-y-3 mb-6">
+                    <!-- Tombol opsi akan di-render secara dinamis oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Umpan Balik & Fakta Sejarah (Muncul setelah menjawab) -->
+                <div id="feedback-box" class="hidden rounded-xl p-4 sm:p-5 mb-6 border transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                            ✓
+                        </div>
+                        <div class="flex-1">
+                            <h3 id="feedback-title" class="font-bold text-base mb-1">Jawaban Tepat!</h3>
+                            <p id="feedback-explanation" class="text-sm leading-relaxed text-parchment-900/90">
+                                Penjelasan fakta sejarah akan muncul di sini.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Lanjut -->
+                <div class="flex justify-end pt-2 border-t border-parchment-200/80">
+                    <button id="next-btn" type="button" disabled class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 bg-parchment-200 text-parchment-800/50 cursor-not-allowed">
+                        <span id="next-btn-text">Lanjut ke Soal Berikutnya</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. LAYAR HASIL AKHIR (RESULT SCREEN) -->
+            <section id="result-screen" class="hidden bg-parchment-50 rounded-2xl shadow-xl border border-parchment-200 p-6 sm:p-10 transition-all duration-300">
+                <div class="text-center mb-8">
+                    <div id="result-badge-icon" class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-parchment-900 text-gold-500 flex items-center justify-center text-4xl shadow-md border-2 border-gold-500/40">
+                        🏆
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 block mb-1">Gelar Sejarah yang Diraih</span>
+                    <h2 id="result-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-parchment-900 mb-2">
+                        Sejarawan Ulung
+                    </h2>
+                    <p id="result-subtitle" class="text-parchment-800/80 text-sm sm:text-base max-w-lg mx-auto">
+                        Pengetahuanmu tentang peristiwa masa lalu sangat mengagumkan!
+                    </p>
+                </div>
+
+                <!-- Statistik Skor & Persentase -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-parchment-100 border border-parchment-200 rounded-xl p-4 text-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-parchment-800/70 block mb-1">Skor Total</span>
+                        <span id="final-score" class="font-serif text-3xl font-extrabold text-parchment-900">0 / 100</span>
+                    </div>
+                    <div class="bg-parchment-100 border border-parchment-200 rounded-xl p-4 text-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-parchment-800/70 block mb-1">Akurasi</span>
+                        <span id="final-percentage" class="font-serif text-3xl font-extrabold text-gold-600">0%</span>
+                    </div>
+                    <div class="bg-parchment-100 border border-parchment-200 rounded-xl p-4 text-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-parchment-800/70 block mb-1">Jawaban Benar</span>
+                        <span id="final-correct-count" class="font-serif text-3xl font-extrabold text-emerald-700">0 dari 10</span>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Jawaban Benar / Salah -->
+                <div class="mb-8">
+                    <h3 class="font-serif font-bold text-lg text-parchment-900 mb-3 flex items-center gap-2">
+                        <span>📜</span> Ringkasan Jejak Jawabanmu
+                    </h3>
+                    <div id="summary-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                        <!-- Item ringkasan di-render via JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Ulangi Kuis -->
+                <div class="text-center">
+                    <button id="restart-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-parchment-900 hover:bg-parchment-800 active:scale-[0.99] text-parchment-50 font-semibold text-base px-8 py-4 rounded-xl shadow-lg transition-all duration-200 border border-gold-500/30 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        <span>Ulangi Kuis</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="w-full max-w-4xl mx-auto px-4 py-4 text-center text-xs text-parchment-800/60">
+        &copy; 2026 Kronika Sejarah Interaktif &bull; Belajar Masa Lalu untuk Memahami Masa Depan
+    </footer>
+
+    <!-- Logika Aplikasi Kuis -->
+    <script>
+        // Bank Data 10 Soal Sejarah (Gabungan Sejarah Indonesia & Sejarah Dunia)
+        const quizData = [
+            {
+                category: "Sejarah Indonesia",
+                question: "Siapakah tokoh yang mengetik naskah asli Proklamasi Kemerdekaan Indonesia pada dini hari tanggal 17 Agustus 1945?",
+                options: [
+                    "Ahmad Soebardjo",
+                    "Sayuti Melik",
+                    "Sukarni Kartodiwirjo",
+                    "B.M. Diah"
+                ],
+                correctIndex: 1,
+                fact: "Sayuti Melik mengetik naskah proklamasi di rumah Laksamana Tadashi Maeda menggunakan mesin ketik milik Mayor (Laut) Dr. Hermann Kandeler dari kantor perwakilan Angkatan Laut Jerman."
+            },
+            {
+                category: "Sejarah Dunia",
+                question: "Perpustakaan Kuno Alexandria yang termasyhur sebagai pusat ilmu pengetahuan dunia kuno didirikan pada masa dinasti apa di Mesir?",
+                options: [
+                    "Dinasti Firaun Ramses",
+                    "Dinasti Ptolemaik",
+                    "Dinasti Fatimiyah",
+                    "Dinasti Ayyubiyah"
+                ],
+                correctIndex: 1,
+                fact: "Perpustakaan Alexandria didirikan pada abad ke-3 SM pada masa pemerintahan Dinasti Ptolemaik (penerus Aleksander Agung di Mesir) dan menyimpan ratusan ribu gulungan papirus."
+            },
+            {
+                category: "Sejarah Indonesia",
+                question: "Sumpah Palapa yang diucapkan oleh Mahapatih Gajah Mada pada tahun 1336 bertujuan untuk menyatukan wilayah Nusantara di bawah panji kerajaan mana?",
+                options: [
+                    "Kerajaan Singhasari",
+                    "Kerajaan Sriwijaya",
+                    "Kerajaan Majapahit",
+                    "Kerajaan Mataram Kuno"
+                ],
+                correctIndex: 2,
+                fact: "Gajah Mada mengucapkan Sumpah Palapa saat diangkat menjadi Mahapatih Amangkubhumi Majapahit pada masa pemerintahan Ratu Tribhuwana Tunggadewi."
+            },
+            {
+                category: "Sejarah Dunia",
+                question: "Penemuan mesin cetak bergerak (movable type) berbahan logam di Eropa pada sekitar tahun 1440 yang memicu revolusi informasi dipelopori oleh...",
+                options: [
+                    "Leonardo da Vinci",
+                    "Galileo Galilei",
+                    "Johannes Gutenberg",
+                    "Francis Bacon"
+                ],
+                correctIndex: 2,
+                fact: "Johannes Gutenberg dari Mainz, Jerman, menciptakan mesin cetak mekanis bergerak yang membuat buku dapat diproduksi massal dan mempercepat era Renaisans."
+            },
+            {
+                category: "Sejarah Indonesia",
+                question: "Konferensi Asia-Afrika (KAA) yang melahirkan Dasasila Bandung dan menjadi cikal bakal Gerakan Non-Blok diselenggarakan pada tahun...",
+                options: [
+                    "1949",
+                    "1955",
+                    "1961",
+                    "1965"
+                ],
+                correctIndex: 1,
+                fact: "KAA berlangsung pada 18–24 April 1955 di Gedung Merdeka, Bandung, dihadiri oleh 29 negara dari Asia dan Afrika yang mewakili lebih dari separuh populasi dunia saat itu."
+            },
+            {
+                category: "Sejarah Dunia",
+                question: "Peristiwa runtuhnya Tembok Berlin yang menjadi simbol berakhirnya Perang Dingin dan bersatunya kembali Jerman terjadi pada bulan November tahun...",
+                options: [
+                    "1985",
+                    "1987",
+                    "1989",
+                    "1991"
+                ],
+                correctIndex: 2,
+                fact: "Tembok Berlin diruntuhkan oleh warga Jerman Timur dan Barat pada 9 November 1989 setelah berdiri selama 28 tahun memisahkan kota Berlin sejak 1961."
+            },
+            {
+                category: "Sejarah Indonesia",
+                question: "Kerajaan bercorak Hindu tertua di Indonesia yang diperkirakan berdiri sekitar abad ke-4 Masehi di tepi Sungai Mahakam, Kalimantan Timur, adalah...",
+                options: [
+                    "Kerajaan Tarumanegara",
+                    "Kerajaan Kutai Martadipura",
+                    "Kerajaan Kalingga",
+                    "Kerajaan Melayu"
+                ],
+                correctIndex: 1,
+                fact: "Bukti keberadaan Kerajaan Kutai diketahui dari tujuh buah prasasti batu berbentuk tugu yang disebut Yupa, bertuliskan huruf Pallawa dan bahasa Sanskerta."
+            },
+            {
+                category: "Sejarah Dunia",
+                question: "Jalur perdagangan kuno yang menghubungkan Tiongkok di Asia Timur dengan kawasan Laut Tengah di Eropa dikenal dengan sebutan...",
+                options: [
+                    "Jalur Rempah",
+                    "Jalur Sutra",
+                    "Jalur Dupa",
+                    "Jalur Amber"
+                ],
+                correctIndex: 1,
+                fact: "Jalur Sutra (Silk Road) tidak hanya memperdagangkan kain sutra Tiongkok, tetapi juga menjadi jalur pertukaran budaya, agama, teknologi, dan ilmu pengetahuan lintas benua."
+            },
+            {
+                category: "Sejarah Indonesia",
+                question: "Perang Diponegoro (Perang Jawa) yang menguras kas keuangan pemerintah kolonial Belanda secara besar-besaran berlangsung selama lima tahun pada periode...",
+                options: [
+                    "1811 – 1816",
+                    "1825 – 1830",
+                    "1837 – 1842",
+                    "1873 – 1878"
+                ],
+                correctIndex: 1,
+                fact: "Perang yang dipimpin Pangeran Diponegoro ini menewaskan sekitar 200.000 penduduk Jawa dan 15.000 tentara kolonial, memaksa Belanda menerapkan sistem Tanam Paksa untuk menutup utang perang."
+            },
+            {
+                category: "Sejarah Dunia",
+                question: "Peradaban kuno Mesopotamia berkembang subur di antara dua sungai besar di kawasan Asia Barat, yaitu Sungai Tigris dan Sungai...",
+                options: [
+                    "Nil",
+                    "Indus",
+                    "Efrat",
+                    "Kuning"
+                ],
+                correctIndex: 2,
+                fact: "Kata 'Mesopotamia' berasal dari bahasa Yunani yang berarti 'tanah di antara dua sungai' (Tigris dan Efrat), tempat lahirnya sistem tulisan paku (Cuneiform) dan Kode Hukum Hammurabi."
+            }
+        ];
+
+        // State Aplikasi
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let hasAnswered = false;
+        let userAnswersHistory = [];
+
+        // Referensi Elemen DOM
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const headerScoreBadge = document.getElementById('header-score-badge');
+        const liveScoreEl = document.getElementById('live-score');
+
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+        const restartBtn = document.getElementById('restart-btn');
+
+        const questionProgressText = document.getElementById('question-progress-text');
+        const questionCategory = document.getElementById('question-category');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackExplanation = document.getElementById('feedback-explanation');
+
+        // Huruf Label Pilihan
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        // Fungsi Memulai Kuis
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            hasAnswered = false;
+            userAnswersHistory = [];
+
+            liveScoreEl.textContent = '0';
+            headerScoreBadge.classList.remove('hidden');
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        // Fungsi Menampilkan Soal Saat Ini
+        function renderQuestion() {
+            hasAnswered = false;
+            const currentData = quizData[currentQuestionIndex];
+            const totalQuestions = quizData.length;
+
+            // Update Progres & Kategori
+            questionProgressText.textContent = `Soal ${currentQuestionIndex + 1} dari ${totalQuestions}`;
+            questionCategory.textContent = currentData.category;
+            const progressPercent = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Tampilkan Pertanyaan
+            questionText.textContent = currentData.question;
+
+            // Reset Kotak Umpan Balik
+            feedbackBox.classList.add('hidden');
+            feedbackBox.classList.remove('bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+            // Reset Tombol Lanjut
+            nextBtn.disabled = true;
+            nextBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 bg-parchment-200 text-parchment-800/50 cursor-not-allowed";
+            nextBtnText.textContent = (currentQuestionIndex === totalQuestions - 1) ? "Lihat Hasil Akhir" : "Lanjut ke Soal Berikutnya";
+
+            // Render 4 Pilihan Jawaban
+            optionsContainer.innerHTML = '';
+            currentData.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.index = index;
+                button.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-parchment-200 bg-white hover:border-gold-500 hover:bg-parchment-100/60 transition-all duration-200 flex items-center gap-3.5 group cursor-pointer shadow-xs";
+
+                button.innerHTML = `
+                    <span class="option-letter w-8 h-8 rounded-lg bg-parchment-100 border border-parchment-300 text-parchment-900 font-bold text-sm flex items-center justify-center flex-shrink-0 group-hover:bg-parchment-800 group-hover:text-gold-500 transition-colors">
+                        ${optionLetters[index]}
+                    </span>
+                    <span class="option-label text-parchment-900 font-medium text-sm sm:text-base leading-snug flex-1">
+                        ${optionText}
+                    </span>
+                    <span class="option-status-icon hidden text-lg font-bold flex-shrink-0"></span>
+                `;
+
+                button.addEventListener('click', () => handleOptionSelect(index));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Fungsi Menangani Pemilihan Jawaban
+        function handleOptionSelect(selectedIndex) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const currentData = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentData.correctIndex;
+            const allOptionButtons = optionsContainer.querySelectorAll('.option-btn');
+
+            // Update Skor
+            if (isCorrect) {
+                score += 10;
+                correctCount++;
+                liveScoreEl.textContent = score;
+            }
+
+            // Simpan Riwayat Jawaban untuk Layar Hasil
+            userAnswersHistory.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentData.question,
+                userAnswer: currentData.options[selectedIndex],
+                correctAnswer: currentData.options[currentData.correctIndex],
+                isCorrect: isCorrect
+            });
+
+            // Styling Visual pada Semua Opsi
+            allOptionButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-gold-500', 'hover:bg-parchment-100/60', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const letterBadge = btn.querySelector('.option-letter');
+                const statusIcon = btn.querySelector('.option-status-icon');
+
+                if (idx === currentData.correctIndex) {
+                    // Sorot Hijau untuk Jawaban Benar
+                    btn.classList.remove('border-parchment-200', 'bg-white');
+                    btn.classList.add('border-emerald-600', 'bg-emerald-50/90');
+                    letterBadge.classList.remove('bg-parchment-100', 'border-parchment-300', 'text-parchment-900');
+                    letterBadge.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+                    statusIcon.textContent = '✓';
+                    statusIcon.classList.remove('hidden');
+                    statusIcon.classList.add('text-emerald-700');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // Sorot Merah untuk Jawaban User yang Salah
+                    btn.classList.remove('border-parchment-200', 'bg-white');
+                    btn.classList.add('border-rose-600', 'bg-rose-50/90');
+                    letterBadge.classList.remove('bg-parchment-100', 'border-parchment-300', 'text-parchment-900');
+                    letterBadge.classList.add('bg-rose-600', 'border-rose-600', 'text-white');
+                    statusIcon.textContent = '✕';
+                    statusIcon.classList.remove('hidden');
+                    statusIcon.classList.add('text-rose-700');
+                } else {
+                    // Redupkan Opsi Lainnya
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Tampilkan Kotak Umpan Balik & Fakta Sejarah
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+                feedbackIcon.className = "mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center bg-emerald-600 text-white font-bold text-sm";
+                feedbackIcon.textContent = "✓";
+                feedbackTitle.className = "font-bold text-base mb-1 text-emerald-900";
+                feedbackTitle.textContent = "Tepat Sekali! (+10 Poin)";
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-300');
+                feedbackIcon.className = "mt-0.5 flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center bg-rose-600 text-white font-bold text-sm";
+                feedbackIcon.textContent = "!";
+                feedbackTitle.className = "font-bold text-base mb-1 text-rose-900";
+                feedbackTitle.textContent = `Kurang Tepat — Jawaban Benar: ${optionLetters[currentData.correctIndex]}. ${currentData.options[currentData.correctIndex]}`;
+            }
+
+            feedbackExplanation.innerHTML = `<strong class="font-semibold">Fakta Sejarah:</strong> ${currentData.fact}`;
+
+            // Aktifkan Tombol Lanjut
+            nextBtn.disabled = false;
+            nextBtn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base transition-all duration-200 bg-parchment-900 hover:bg-parchment-800 active:scale-[0.99] text-parchment-50 shadow-md cursor-pointer border border-gold-500/30";
+        }
+
+        // Fungsi Pindah ke Soal Berikutnya atau Layar Hasil
+        function handleNextQuestion() {
+            if (!hasAnswered) return;
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        // Fungsi Menentukan Gelar Sejarah Berdasarkan Skor
+        function getHistoricalRank(percentage) {
+            if (percentage === 100) {
+                return {
+                    icon: "👑",
+                    title: "Mahaguru Sejarah Agung",
+                    subtitle: "Sempurna! Wawasan sejarahmu melampaui batas ruang dan waktu, layaknya penjaga arsip peradaban dunia."
+                };
+            } else if (percentage >= 80) {
+                return {
+                    icon: "🏛️",
+                    title: "Sejarawan Ulung",
+                    subtitle: "Luar biasa! Kamu menguasai peristiwa-peristiwa krusial sejarah Nusantara dan dunia dengan sangat baik."
+                };
+            } else if (percentage >= 60) {
+                return {
+                    icon: "🧭",
+                    title: "Penjelajah Waktu",
+                    subtitle: "Bagus sekali! Kamu memiliki bekal pengetahuan sejarah yang kuat dan siap menjelajahi era lebih jauh."
+                };
+            } else if (percentage >= 40) {
+                return {
+                    icon: "📜",
+                    title: "Pengamat Kronika",
+                    subtitle: "Cukup baik! Masih ada beberapa lembaran sejarah menarik yang menunggu untuk kamu ungkap kembali."
+                };
+            } else {
+                return {
+                    icon: "🕯️",
+                    title: "Pencari Jejak Masa Lalu",
+                    subtitle: "Awal yang baik! Setiap sejarawan besar memulai langkahnya dari rasa ingin tahu. Mari coba lagi!"
+                };
+            }
+        }
+
+        // Fungsi Menampilkan Layar Hasil Akhir
+        function showResultScreen() {
+            quizScreen.classList.add('hidden');
+            headerScoreBadge.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const totalQuestions = quizData.length;
+            const maxScore = totalQuestions * 10;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            const rankInfo = getHistoricalRank(percentage);
+
+            // Isi Data Predikat & Statistik
+            document.getElementById('result-badge-icon').textContent = rankInfo.icon;
+            document.getElementById('result-title').textContent = rankInfo.title;
+            document.getElementById('result-subtitle').textContent = rankInfo.subtitle;
+
+            document.getElementById('final-score').textContent = `${score} / ${maxScore}`;
+            document.getElementById('final-percentage').textContent = `${percentage}%`;
+            document.getElementById('final-correct-count').textContent = `${correctCount} dari ${totalQuestions}`;
+
+            // Render Ringkasan Jawaban Benar/Salah
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = '';
+
+            userAnswersHistory.forEach((item) => {
+                const row = document.createElement('div');
+                row.className = `p-3.5 rounded-xl border text-sm flex items-start gap-3 ${
+                    item.isCorrect 
+                        ? 'bg-emerald-50/70 border-emerald-200' 
+                        : 'bg-rose-50/70 border-rose-200'
+                }`;
+
+                row.innerHTML = `
+                    <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 ${
+                        item.isCorrect ? 'bg-emerald-600' : 'bg-rose-600'
+                    }">
+                        ${item.isCorrect ? '✓' : '✕'}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-semibold text-parchment-900 leading-snug mb-1">
+                            ${item.questionNumber}. ${item.question}
+                        </p>
+                        <p class="text-xs ${item.isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+                            Jawabanmu: <span class="font-semibold">${item.userAnswer}</span>
+                            ${!item.isCorrect ? `<span class="block text-emerald-800 mt-0.5">Jawaban Benar: <strong>${item.correctAnswer}</strong></span>` : ''}
+                        </p>
+                    </div>
+                `;
+                summaryList.appendChild(row);
+            });
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', handleNextQuestion);
+        restartBtn.addEventListener('click', startQuiz);
+    </script>
+</body>
+</html>
